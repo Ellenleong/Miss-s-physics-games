@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#152853"><title>高三物理｜量子物理測驗</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f3f6fb;color:#152853;font:17px/1.65 system-ui,"PingFang TC",sans-serif}header{background:#152853;color:white;padding:24px max(6vw,20px);display:flex;align-items:center;gap:14px}header b{border-left:1px solid #8798be;padding-left:14px;font-size:16px}.skip{position:absolute;left:0;top:-100px;background:white;padding:10px}.skip:focus{top:0}main{max-width:980px;margin:auto;padding:32px 20px 60px}h1,h2,h3{line-height:1.3;text-wrap:balance}h1{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(2.2rem,6vw,4rem);margin:.3em 0}h2{margin:0 0 12px}.hero{padding:clamp(24px,5vw,52px);background:#20396f;color:white;position:relative;overflow:hidden;border-radius:16px 16px 0 0}.spectrum{height:24px;display:flex;align-items:stretch;gap:5px;margin-bottom:24px}.spectrum i{height:100%;width:4px;background:#92aae9}.spectrum i:nth-child(3){margin-left:18px;background:#8dddeb}.spectrum i:last-child{margin-left:48px;background:#fb8892;width:6px}.paper,fieldset,.actions{background:white;padding:clamp(18px,4vw,36px);border:1px solid #c8d1e1}.paper{border-radius:0 0 16px 16px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}label{display:block}input[type=text]{display:block;width:100%;font:inherit;min-height:48px;padding:8px 12px;border:1px solid #7788a2;border-radius:7px;margin-top:6px}button{min-height:48px;padding:9px 20px;font:inherit;font-weight:650;background:#284fa2;color:white;border:1px solid #284fa2;border-radius:8px;cursor:pointer}button:hover{background:#17367c}button:disabled{background:#e4e8ef;color:#536176;border-color:#cbd3dd;cursor:default}.secondary{background:white;color:#253c67}.secondary:hover{background:#edf2ff}button,label,a,input{touch-action:manipulation;-webkit-tap-highlight-color:#cad9ef}:focus-visible{outline:3px solid #cc5900;outline-offset:3px}fieldset{min-width:0;margin:24px 0;border-radius:12px;padding-top:12px}legend{font-weight:700;color:#274d91;padding:0 8px}.stem{font-weight:620;margin:0 0 15px}.opt{display:flex;align-items:flex-start;gap:12px;padding:12px;min-height:48px;border:1px solid #d2dbe9;border-radius:8px;margin:8px 0;cursor:pointer}.opt:has(:checked){background:#eaf2ff;border-color:#345daa}.opt:hover{border-color:#6580ac}.opt input{accent-color:#284fa2;width:18px;height:18px;flex:none;margin-top:5px}.actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-radius:12px}.actions .secondary{margin-left:auto}.status{color:#425575;font-size:.94rem}progress{width:100%;accent-color:#315bb0}svg{max-width:100%;height:auto}table{border-collapse:collapse;font-size:1rem;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}td,th{border:1px solid #cbd6e7;padding:6px;text-align:left}figure{margin:16px 0}dialog{max-width:min(90vw,440px);padding:24px;border:0;border-radius:12px;overscroll-behavior:contain}dialog::backdrop{background:#15285388}dialog button{margin:4px}.actions, main{padding-bottom:max(20px,env(safe-area-inset-bottom))}[hidden]{display:none!important}@media(max-width:620px){.fields{grid-template-columns:1fr}.actions button{flex:1}.hero{padding:24px}main{padding:18px 12px 36px}}
+
+body{background:#edf3f6;color:#193452}header{background:#132e47;border-bottom:3px solid #77d4cd;padding-block:16px}
+.hero{background:linear-gradient(110deg,#163c54,#193861 66%,#243867);border-radius:22px 22px 0 0;isolation:isolate;min-height:218px;display:flex;flex-direction:column;justify-content:center}.hero p,.hero h1{position:relative;width:62%;z-index:1}.hero p{color:#e1f2ff;margin:4px 0}.prism-art{position:absolute;width:38%;right:0;top:50%;transform:translateY(-50%)}.spectrum{display:none}
+.paper{box-shadow:0 12px 32px #133b5810;border-color:#c3d5dc}.fields input{background:#fbfdfd}.fields label{font-weight:650}
+#exam>h1,#result h1{font-size:clamp(1.8rem,4vw,2.75rem)}#exam>h1{padding-left:16px;border-left:5px solid #32877e}#meter{font-weight:650;color:#30576a}fieldset{border-radius:15px;border-color:#c4d5dc}legend{padding:2px 12px;background:#dcefed;border-radius:6px;color:#195351}.opt:has(:checked){border-color:#26776e;background:#e5f3f1}.opt input,progress{accent-color:#23796e}
+#result{border-radius:20px;border-top:6px solid #46998c}.encourage{display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:14px;background:#eff6f4;padding:12px 20px;margin:16px 0 24px}.friends{width:42%;max-width:280px;flex:none}.encourage p{font-weight:650;color:#24574e}#scores th{background:#ebf1f4}#scores th,#scores td{padding:10px 14px}
+@media(max-width:620px){.hero{min-height:190px}.hero h1,.hero p{width:70%}.prism-art{width:35%}.encourage{flex-direction:column;gap:0;text-align:center}.friends{width:210px}.encourage p{margin:2px 0 12px}}</style></head><body><a class="skip" href="#main">跳至測驗</a><header><strong>物理實驗室</strong><b>高三物理</b></header><main id="main"><section id="entry"><div class="hero"><div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg class="prism-art" viewBox="0 0 340 190" aria-hidden="true" focusable="false"><defs><linearGradient id="glass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ccffff" stop-opacity=".72"/><stop offset="1" stop-color="#6ca4fd" stop-opacity=".16"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path d="M0 86L143 107" stroke="#edfaff" stroke-width="4"/><path d="M107 144L166 38L222 147Z" fill="url(#glass)" stroke="#ceefff" stroke-width="2"/><path d="M143 107L195 95" stroke="#fffbd6" stroke-width="3"/><g stroke-width="4"><path d="M195 95L340 99" stroke="#ffb1aa"/><path d="M195 95L340 112" stroke="#ffd28d"/><path d="M195 95L340 126" stroke="#e7e8a7"/><path d="M195 95L340 140" stroke="#86e4d9"/><path d="M195 95L340 154" stroke="#8abaff"/><path d="M195 95L340 167" stroke="#bfacff"/></g></g></svg><h1>量子物理測驗</h1><p>人物與發現、原子結構、光電效應及綜合計算</p></div><form id="register" class="paper"><h2>學生登記</h2><p>共 4 部分，每部分 10 題。每題 2.5 分，滿分 100 分。答齊每部分後鎖定答案並繼續。完成第 4 部分時一次過上傳全卷。</p><p>離開測驗頁面或切換應用程式會記錄一次。全卷累計 5 次即強制交卷，未答題目以零分計。重做本部分會清除本部分答案，失焦次數繼續累計。</p><div class="fields"><label>姓名<input required type="text" name="name" maxlength="60" autocomplete="name"></label><label>班別<input required type="text" name="group" maxlength="24" autocomplete="off" spellcheck="false"></label><label>學號<input required type="text" name="number" maxlength="20" inputmode="numeric" autocomplete="off" spellcheck="false"></label></div><p id="mode" class="status"></p><button>開始測驗</button></form></section><section id="exam" hidden><h1 id="title" tabindex="-1"></h1><p id="info"></p><progress id="progress" max="10"></progress><div id="meter" role="status"></div><div id="items"></div><div class="actions"><button id="submitPart">提交本部分</button><button id="resetPart" class="secondary">重做本部分</button></div></section><section id="result" class="paper" hidden><h1 tabindex="-1" id="resultTitle">交卷紀錄</h1><p id="summary"></p><div class="encourage"><svg class="friends" viewBox="0 0 300 100" aria-hidden="true" focusable="false"><g stroke="#203b65" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><!-- atom --><g transform="translate(54 51)" fill="none"><ellipse rx="39" ry="14" transform="rotate(-26)" stroke="#5286b8"/><ellipse rx="39" ry="14" transform="rotate(48)" stroke="#5286b8"/><circle r="15" fill="#a9e9df"/><circle cx="-4" cy="-2" r="1" fill="#203b65"/><circle cx="5" cy="-2" r="1" fill="#203b65"/><path d="M-3 4q4 4 8-1"/><circle cx="34" cy="-16" r="5" fill="#ffd578"/></g><!-- star --><g transform="translate(142 46) rotate(8)"><path d="M0-26L9-9 29-6 15 8 18 27 0 18-18 27-15 8-29-6-9-9Z" fill="#ffdb82"/><path d="M-8 0l4 1m8 0 4-1M-3 6q4 4 8-1" fill="none"/></g><!-- telescope --><g transform="translate(238 44)"><path d="M-3 10v9m0 0-16 23m16-23 17 23m-17-23v23" fill="none"/><g transform="rotate(-25)"><path d="M-31-6h15V5h-15z" fill="#a6d4e9"/><path d="M-17-10h38v18h-38z" fill="#c6baff"/><rect x="16" y="-13" width="10" height="24" rx="2" fill="#a8e7d8"/></g></g></g><g fill="#5286b8"><circle cx="95" cy="24" r="2"/><circle cx="183" cy="70" r="2"/><path d="m194 18 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg><p id="cheer"></p></div><div id="scores"></div><button id="again" hidden>下一位學生登記</button></section><p id="sync" role="status"></p><button class="secondary" id="retry" hidden>重試上傳</button></main><dialog id="confirmReset"><h2>重做本部分？</h2><p>將清除本部分已選的答案，並記錄重做時間。</p><button class="secondary" id="cancelReset">繼續作答</button><button id="yesReset">確認重做</button></dialog><script>
+const questions = [
+["哪位科學家在十九世紀初提出近代原子說，用原子以簡單整數比結合的觀點解釋化合物的組成？",["道爾頓（John Dalton）","湯姆孫（J. J. Thomson）","盧瑟福（Ernest Rutherford）","波耳（Niels Bohr）"]],
+["湯姆孫研究陰極射線（cathode rays），發現射線中的粒子帶負電，而且更換陰極材料後仍得到相同的比荷。這種粒子是甚麼？",["質子","電子","中子","光子"]],
+["哪一項最符合湯姆孫提出的原子模型？",["電子只能處於特定能級","原子的正電荷集中在中心的小核內","原子是一個帶正電的球體，電子分布其中","原子是沒有內部結構的實心小球"]],
+["哪位科學家用 α 粒子轟擊鈹，再研究所產生的中性輻射，從而發現中子？",["道爾頓","波耳","湯姆孫","查德威克（James Chadwick）"]],
+["普朗克（Max Planck）研究黑體輻射，提出能量以一份一份的方式被吸收或放出。對頻率為 <i>f</i> 的輻射，每份能量是多少？",["<i>hf</i>","<i>h/f</i>","<i>f/h</i>","<i>hc/f</i>"]],
+["愛因斯坦（Albert Einstein）用光子模型解釋光電效應。在一次單光子吸收過程中，一個電子從頻率為 <i>f</i> 的光子獲得多少能量？",["金屬的逸出功","整束光每秒輸入的能量","<i>hf</i>","<i>hf</i>/2"]],
+["貝克勒爾（Henri Becquerel）發現，即使把鈾鹽放在暗處，它發出的輻射仍可穿過包住感光底片的黑紙，使底片感光。這項觀察顯示甚麼？",["鈾鹽必須先吸收陽光才能發出輻射","鈾鹽可自發放出輻射","黑紙能把可見光轉化成電子","底片只有受到可見光照射才會感光"]],
+["哪位科學家提出，電子在氫原子中只能處於某些特定能量的定態，用以解釋氫原子光譜？",["貝克勒爾","查德威克","道爾頓","波耳"]],
+["α、β⁻ 和 γ 三種輻射之中，哪一種本身是電磁波？",["只有 γ","只有 α","只有 β⁻","α 和 γ"]],
+["以下哪一組人物和貢獻配對正確？",["道爾頓 —— 發現電子","查德威克 —— 提出光子假說","盧瑟福 —— 根據 α 粒子散射結果提出原子的核式結構模型","波耳 —— 根據鈾鹽使底片感光發現天然放射性"]],
+["在金箔散射實驗中，絕大多數 α 粒子穿過薄金箔後，方向幾乎不變。這項觀察最支持哪個推論？",["原子核佔據原子的大部分體積","原子的大部分空間是空曠的","金原子的所有部分都不帶電","α 粒子穿過金箔時失去了電荷"]],
+["在盧瑟福的金箔散射實驗（gold foil scattering experiment）中，極少數 α 粒子出現大角度偏轉，有些甚至反彈。根據原子的核式結構模型，甚麼情況最能解釋這個現象？",["α 粒子接近電子，受到強烈斥力","α 粒子進入原子後，被均勻分布的正電荷吸引","α 粒子穿過兩個原子之間的空隙，因而反彈","α 粒子非常接近帶正電的金原子核，受到強烈斥力"]],
+["氫氣放電時發出數條分立的可見光譜線。根據波耳模型，每條譜線的頻率由甚麼決定？",["電子躍遷前後兩個能級的能量差","放電管內氫原子的總數","放電管至觀察者的距離","電子處於較高能級的時間"]],
+["德布羅意（Louis de Broglie）提出運動粒子具有波動性。戴維森（Clinton Davisson）和革末（Lester Germer）觀察到哪個現象，為這個想法提供了證據？",["金屬受熱膨脹","光穿過三稜鏡後出現色散","電子束遇晶體時產生衍射","陰極射線在電場中偏轉"]],
+["如圖，α、β⁻、γ 三束射線從左向右，沿同一初始方向射入平行金屬板之間。上板帶正電，下板帶負電。忽略重力，哪項正確描述三束射線在板間的運動？<svg viewBox='0 0 420 145' role='img' aria-label='三束射線從左方水平射向兩平行金屬板之間，上板帶正電，下板帶負電。' style='display:block;width:100%;max-width:490px;height:auto;margin:12px auto;background:#eef5fc;border-radius:10px'><g fill='#17395d' font-family='sans-serif' font-size='18'><text x='135' y='23'>上板　＋　＋　＋　＋</text><text x='135' y='133'>下板　−　 −　 −　 −</text><text x='12' y='66'>α、β⁻、γ</text></g><g fill='none' stroke='#17395d' stroke-width='4'><path d='M115 35H393 M115 105H393'/><path d='M12 79H114 M103 72L115 79L103 86'/></g></svg>",["α 向上偏，β⁻ 向下偏，γ 直行","α 向下偏，β⁻ 向上偏，γ 直行","α 向下偏，β⁻ 直行，γ 向上偏","α 直行，β⁻ 向上偏，γ 向下偏"]],
+["甲、乙、丙三種射線中，甲被一張紙擋下；乙穿過紙後，被數毫米厚的鋁板擋下；丙穿過鋁板後，再經厚鉛板才明顯減弱。甲、乙、丙依次最可能是哪三種射線？",["β⁻、α、γ","γ、β⁻、α","α、γ、β⁻","α、β⁻、γ"]],
+["在相同氣體中，典型 α 粒子的徑跡短而密集，沿途形成大量離子對。哪個解釋最合理？",["α 粒子使氣體強烈電離，每單位路程損失較多能量","α 粒子不帶電，因此較容易停下","α 粒子沿途不斷變成 γ 光子","α 粒子的質量小於電子，因此射程較短"]],
+["在核素符號 <span aria-label='質量數 A，原子序數 Z 的 X 核素'><span style='display:inline-grid;vertical-align:middle;font-size:.7em;line-height:1'><span>A</span><span>Z</span></span>X</span> 中，質量數 A 是哪兩種粒子的數目總和？",["質子和電子","中子和電子","質子和中子","原子核外所有電子和光子"]],
+["鋁核 ²⁷₁₃Al 含有多少個質子和中子？",["14 個質子，13 個中子","13 個質子，14 個中子","13 個質子，27 個中子","27 個質子，13 個中子"]],
+["一個磷原子核含有 15 個質子和 16 個中子。它的核素符號是哪一個？",["¹⁶₁₅P","³¹₁₆P","¹⁵₃₁P","³¹₁₅P"]],
+["光照射金屬後，電子從金屬表面逸出。使一個電子從該金屬表面逸出所需的最小能量稱為甚麼？",["逸出功（work function）","飽和光電流","截止頻率","光電子最大動能"]],
+["某束光的頻率低於金屬的截止頻率。保持頻率不變，把光強度提高至原來的十倍，結果如何？",["光電子的最大動能增加十倍","經過足夠長的時間，電子一定能逸出","金屬仍沒有光電子逸出","金屬會放出十倍數量的光電子"]],
+["保持單色光的頻率及照射面積不變，把光強度加倍。入射光子有甚麼改變？",["每個光子的能量加倍，每秒入射光子數不變","每個光子的能量不變，每秒入射光子數加倍","每個光子的能量與每秒入射光子數均加倍","每個光子的能量減半，每秒入射光子數加倍"]],
+["用頻率高於截止頻率的光照射金屬。若把光強度加倍，而每個入射光子使電子逸出的機率不變，結果如何？",["飽和光電流不變，光電子最大動能加倍","飽和光電流與光電子最大動能均加倍","飽和光電流減半，光電子最大動能不變","飽和光電流加倍，光電子最大動能不變"]],
+["某金屬在微弱藍光照射下已有電子逸出。一名學生認為：「光太弱，電子應該要先吸收很多個光子才有足夠能量。」哪項最能解釋實驗結果？",["即使光很弱，只要單個光子的能量足夠，一個電子吸收它後便可逸出","微弱藍光的波長比強藍光短","光強度越低，金屬的逸出功就越小","光很弱時，金屬會把所有光子能量集中給同一電子"]],
+["某金屬的截止波長為 550 nm。下列哪束單色光可使它放出具有正動能的光電子？",["700 nm 的強光","600 nm 的強光","450 nm 的弱光","650 nm 的弱光"]],
+["某金屬原本在 500 nm 光照下放出電子。保持金屬及光強度不變，將波長逐漸增加至超過截止波長。過程中會出現甚麼變化？",["光電子最大動能逐漸增加，直至不再有電子逸出","光電子最大動能逐漸減小，超過截止波長後沒有電子逸出","光電子最大動能保持不變，但電子數一定逐漸減至零","只要光強度不變，任何波長都能使電子逸出"]],
+["甲、乙兩束光的功率相同，波長分別為 400 nm 和 600 nm。比較它們每秒送達金屬表面的光子數，哪項正確？假設兩束光均完全照在金屬上。",["甲較多，因為每個甲光子的能量較高","兩者相同，因為功率相同","無法比較，因為未知金屬的逸出功","乙較多，因為每個乙光子的能量較低"]],
+["某組學生想單獨研究「光強度對每秒逸出電子數的影響」。哪個設計最合適？",["固定高於截止值的頻率，只改變光強度，量度飽和光電流","固定光強度，只改變波長，量度飽和光電流","每次更換金屬及光源，量度逸出電子數","固定光源，只改變收集極的電壓，量度光電流"]],
+["三束光分別照射同一金屬，資料如下。它們均能產生光電效應，每個光子使電子逸出的機率相同。哪項比較正確？<table aria-label='三束光的實驗條件'><thead><tr><th scope='col'>光束</th><th scope='col'>波長</th><th scope='col'>每秒入射光子數</th></tr></thead><tbody><tr><th scope='row'>甲</th><td>400 nm</td><td>N</td></tr><tr><th scope='row'>乙</th><td>400 nm</td><td>2N</td></tr><tr><th scope='row'>丙</th><td>300 nm</td><td>N</td></tr></tbody></table>",["丙每秒放出的電子最多，乙的光電子最大動能最大","乙每秒放出的電子最多，乙的光電子最大動能亦最大","乙每秒放出的電子最多，丙的光電子最大動能最大","甲、乙每秒放出的電子數相同，甲、丙的光電子最大動能相同"]],
+["某金屬的逸出功為 2.50 eV。換算成焦耳（J）是多少？",["1.56 × 10⁻¹⁹ J","4.00 × 10⁻¹⁹ J","4.00 × 10⁻¹⁸ J","2.50 × 10⁻¹⁹ J"]],
+["一個光子的能量為 4.80 × 10⁻¹⁹ J。換算成電子伏特（eV）是多少？",["0.30 eV","0.333 eV","7.68 eV","3.00 eV"]],
+["氯有兩種同位素 ³⁵₁₇Cl 和 ³⁷₁₇Cl。一個氯-37 原子與一個氯-35 原子相比，核內粒子數有何差別？",["質子數相同，中子多 2 個","質子多 2 個，中子數相同","質子和中子各多 1 個","質子數相同，中子少 2 個"]],
+["硫離子 ³²₁₆S²⁻ 有多少個質子、中子和電子？",["16 個質子、16 個中子、14 個電子","16 個質子、18 個中子、16 個電子","16 個質子、16 個中子、18 個電子","18 個質子、14 個中子、18 個電子"]],
+["某離子 X²⁺ 有 18 個電子，其原子核含有 22 個中子。這個核素的原子序數 Z 和質量數 A 分別是多少？",["Z = 16，A = 38","Z = 20，A = 42","Z = 18，A = 40","Z = 20，A = 40"]],
+["一個 ¹⁴₇N 原子核吸收一個中子後放出一個質子。已知質子的質量數為 1、電荷數為 +1。反應後形成的原子核是哪個？",["¹⁵₇N","¹³₆C","¹⁴₈O","¹⁴₆C"]],
+["某金屬的逸出功為 2.00 eV。用波長 400 nm 的光照射時，光電子的最大動能是多少？",["1.10 eV","2.00 eV","3.10 eV","5.10 eV"]],
+["某金屬的逸出功為 3.20 × 10⁻¹⁹ J。用波長 500 nm 的光照射，光電子的最大動能約為多少焦耳？",["3.97 × 10⁻¹⁹ J","4.80 × 10⁻¹⁹ J","7.68 × 10⁻²⁰ J","7.17 × 10⁻¹⁹ J"]],
+["氫原子的兩個能級能量分別為 −1.51 eV 和 −3.40 eV。電子由較高能級躍遷到較低能級，放出的光子照射逸出功為 2.00 eV 的金屬。結果如何？",["光子能量為 4.91 eV，可放出電子","光子能量為 1.89 eV，不能放出電子","光子能量為 1.89 eV，可放出最大動能為 0.11 eV 的電子","光子能量為 3.40 eV，可放出最大動能為 1.40 eV 的電子"]],
+["學生用三種單色光照射同一金屬，結果如下。每次照射面積相同，各次入射光強度未有記錄。哪項結論獲數據支持？<table aria-label='三次實驗的觀察結果'><thead><tr><th scope='col'>實驗</th><th scope='col'>入射光波長</th><th scope='col'>觀察結果</th></tr></thead><tbody><tr><th scope='row'>甲</th><td>620 nm</td><td>沒有電子逸出</td></tr><tr><th scope='row'>乙</th><td>500 nm</td><td>有電子逸出，最大動能為 0.28 eV</td></tr><tr><th scope='row'>丙</th><td>400 nm</td><td>有電子逸出，最大動能為 0.90 eV</td></tr></tbody></table>",["丙的光強度一定最大，因為光電子最大動能最大","把甲的光強度加倍，便一定可使電子逸出","金屬的逸出功為 0.62 eV，即丙、乙兩次最大動能之差","由乙、丙兩次數據均可求得逸出功為 2.20 eV，甲的光子能量低於此值"]]
+];
+const key = 'ABCDACBDAC' + 'BDACBDACBD' + 'ACBDACBDAC' + 'BDACBDACBD';
+// 獨立 HTML：把部署網址貼在引號之間。由 Apps Script 提供頁面時可留空。
+const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwf4nJRsAQ1xl81InylZLGQcyjTHnw7dLLOX9K4XTT4hX7FDwEOaKMzuFvWIpnBq9njew/exec';
+const bridge=window.google?.script?.run;
+const live=Boolean(bridge || SHEETS_WEB_APP_URL);
+const titles=['人物、實驗與發現','解讀實驗與核素符號','光電效應','單位換算與綜合計算'];
+const notes=['','','採用單光子模型。除另有說明，使用同一潔淨金屬表面、單色光及相同照射面積。收集全部逸出電子時的電流稱為飽和光電流。','可用 1 eV = 1.60 × 10⁻¹⁹ J，hc = 1240 eV·nm。'];
+const $=id=>document.getElementById(id), now=()=>new Date().toISOString();
+const storageKey='s6-quantum-v1-'+(live?'class':'preview');
+let state,away=false,busy=false,failed=false,blurTimer;
+try {state=JSON.parse(localStorage.getItem(storageKey))} catch {}
+if(state?.queue)state.queue=state.queue.filter(p=>p.reason==='forced'||p.part===3);
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));return true}catch{$('sync').textContent='無法儲存進度。請開啟瀏覽器儲存空間，再重試。';return false}}
+function count(){return state.answers.slice(state.part*10,state.part*10+10).filter(Boolean).length}
+function updateMeter(){
+  $('meter').textContent='已答 '+count()+'/10　｜　累計失焦 '+state.loss.length+'/5';
+  $('progress').value=count();$('progress').setAttribute('aria-label','本部分已答題數');
+  $('submitPart').disabled=count()!==10;
+  $('submitPart').textContent=state.part===3?'提交整份測驗':'完成本部分並繼續';
+}
+function syncLabel(){
+  if(!state)return;
+  $('sync').textContent=!live?'預覽模式：成績只儲存在此瀏覽器。':failed?'上傳未獲確認，紀錄已暫存。請保持此頁開啟並重試。':state.queue.length?'等待 Google Sheets 確認 '+state.queue.length+' 筆交卷紀錄…':state.done?'Google Sheets 已確認收到整份測驗。':'進度已儲存在此裝置，交卷時才會上傳。';
+  $('retry').hidden=!live||!failed;$('again').hidden=!state.done||(live&&state.queue.length>0);
+}
+function render(move=false){
+  $('entry').hidden=!!state;$('exam').hidden=!state||state.done;$('result').hidden=!state||!state.done;
+  if(!state){$('mode').textContent=live?'交卷紀錄將送至教師的 Google Sheets。':'預覽模式：尚未設定 Google Sheets 接收網址，成績只會儲存在本機。';return}
+  if(state.done){
+    $('summary').textContent=(state.records.at(-1).reason==='forced'?'已因第 5 次失焦強制交卷。':'已完成全部四個部分。')+'總分 '+(state.answers.filter((a,i)=>a===key[i]).length*2.5)+'／100。';
+    const correct=state.answers.filter((a,i)=>a===key[i]).length;
+    $('cheer').textContent=state.records.at(-1).reason==='forced'?'已完成的作答都計入成績。下次再挑戰，一題一題來。':correct===40?'40 題全對！試試向同學解釋，為甚麼更強的光也未必能使電子逸出。':correct>=30?'做得好！挑一道你最有把握的題目，把背後的物理講給同學聽。':'辛苦了！選一題今天最想弄明白的問題，從那裏開始探索。';
+    $('scores').innerHTML='<table><tr><th>部分</th><th>答對題數</th></tr>'+titles.map((t,p)=>'<tr><td>'+t+'</td><td>'+state.answers.slice(p*10,p*10+10).filter((a,i)=>a===key[p*10+i]).length+'／10</td></tr>').join('')+'</table>';
+    if(move)$('resultTitle').focus();
+  }else{
+    const p=state.part;
+    $('title').textContent='第 '+(p+1)+' 部分｜'+titles[p];
+    $('info').textContent=state.group+'　'+state.number+'　'+state.name+(notes[p]?'　'+notes[p]:'');
+    $('items').innerHTML=questions.slice(p*10,p*10+10).map(([stem,options],j)=>{
+      const i=p*10+j;
+      return '<fieldset aria-describedby="stem'+i+'"><legend>第 '+(i+1)+' 題</legend><div class="stem" id="stem'+i+'">'+stem+'</div>'+options.map((o,k)=>{
+        const letter='ABCD'[k];return '<label class="opt"><input type="radio" name="q'+i+'" data-i="'+i+'" value="'+letter+'" '+(state.answers[i]===letter?'checked':'')+'><span><b>'+letter+'</b>　'+o+'</span></label>';
+      }).join('')+'</fieldset>';
+    }).join('');updateMeter();if(move)$('title').focus();
+  }
+  syncLabel();
+}
+$('register').onsubmit=e=>{
+  e.preventDefault();const inputs=[...e.target.querySelectorAll('input')];
+  for(const input of inputs){if(!input.value.trim()){input.setCustomValidity('請填寫此欄');input.reportValidity();return}}
+  const [name,group,number]=inputs.map(i=>i.value.trim()), time=now();
+  state={id:crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,group,number,started:time,sectionStart:time,part:0,answers:Array(40).fill(''),loss:[],redo:[],records:[],queue:[],done:false};
+  if(!save()){state=null;return}render(true)
+};
+$('register').oninput=e=>e.target.setCustomValidity('');
+$('items').onchange=e=>{if(!state.done&&e.target.matches('input[type=radio]')){state.answers[+e.target.dataset.i]=e.target.value;save();updateMeter()}};
+function finish(reason){
+  if(!state||state.done||reason==='manual'&&count()<10)return;
+  if($('confirmReset').open)$('confirmReset').close();
+  const {id,name,group,number,started,sectionStart,part,answers,loss,redo}=state;
+  const packet={id,name,group,number,started,sectionStart,part,answers:[...answers],loss:[...loss],redo:[...redo],ended:now(),reason};
+  state.records.push({part,reason,sectionStart,ended:packet.ended});
+  state.done=part===3||reason==='forced';
+  if(state.done && live){packet.sections=state.records.slice();state.queue.push(packet)}
+  if(!state.done){state.part++;state.sectionStart=packet.ended}
+  save();render(true);flush();
+}
+$('submitPart').onclick=()=>finish('manual');
+$('resetPart').onclick=()=>$('confirmReset').showModal();
+$('cancelReset').onclick=()=>$('confirmReset').close();
+$('yesReset').onclick=()=>{if(!state.done){state.redo.push({part:state.part+1,time:now()});state.answers.fill('',state.part*10,state.part*10+10);save()}$('confirmReset').close();render(true)};
+function leave(source){
+  if(!state||state.done||away)return;
+  away=true;state.loss.push({time:now(),part:state.part+1,source});
+  if(state.loss.length>=5)finish('forced');else{save();updateMeter()}
+}
+function back(){clearTimeout(blurTimer);if(!document.hidden){away=false;flush()}}
+document.addEventListener('visibilitychange',()=>document.hidden?leave('頁面隱藏'):back());
+window.addEventListener('pagehide',()=>{leave('離開頁面');if(!bridge&&SHEETS_WEB_APP_URL&&state?.queue.length)for(const p of state.queue)navigator.sendBeacon?.(SHEETS_WEB_APP_URL,new Blob([JSON.stringify(p)],{type:'text/plain'}))});
+window.addEventListener('pageshow',back);
+window.addEventListener('blur',()=>{
+  clearTimeout(blurTimer);
+  if(!state||state.done)return;
+  blurTimer=setTimeout(()=>{if(!document.hasFocus()&&!document.querySelector('input[type=text]:focus'))leave('視窗失焦')},220);
+});
+window.addEventListener('focus',back);
+document.addEventListener('pointerdown',()=>{if(!document.hidden&&document.hasFocus())away=false});
+function send(packet){
+  if(bridge)return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).recordQuiz(packet));
+  return fetch(SHEETS_WEB_APP_URL,{method:'POST',body:JSON.stringify(packet),headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',keepalive:true}).then(r=>r.json());
+}
+async function flush(){
+  if(!live||!state?.queue.length||busy)return;
+  busy=true;failed=false;syncLabel();
+  try{while(state.queue.length){
+    const packet=state.queue[0], reply=await send(packet);
+    if(!reply?.ok||reply.token!==packet.id+'-'+(packet.part+1))throw Error('未獲收件確認');
+    state.queue.shift();save();
+  }}catch{failed=true}finally{busy=false;syncLabel()}
+}
+$('retry').onclick=flush;window.addEventListener('online',flush);setInterval(flush,30000);
+$('again').onclick=()=>{localStorage.removeItem(storageKey);state=null;away=false;$('register').reset();$('sync').textContent='';render();$('register').elements.name.focus()};
+render();flush();
+</script></body></html>
