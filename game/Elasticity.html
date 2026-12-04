@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>力的作圖實驗室</title>
+<script>
+/* 老師設定：把下面引號內的文字換成 Apps Script 的 /exec 網址。 */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUMnddnVULH9ea-_lA0qN9U9qAxgaZnTiV7rDjGAs/dev';
+</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}body{font:16px/1.45 system-ui,"PingFang TC",sans-serif;color:#eff6fa;background:#0d1825}button,input,select{font:inherit}button,select,input{background:#203344;color:inherit;border:1px solid #496073;border-radius:9px;padding:8px 12px}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button.on{border-color:#6be5d2;color:#84f4df;background:#193e41}.primary{background:#7cead3;color:#102d31;border-color:transparent;font-weight:750}small,.muted{color:#b3c6cf}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,42px)}h2{font-size:22px}.cover{height:100%;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 25% 30%,#203e4c,transparent 60%)}form{width:min(520px,100%);padding:clamp(18px,4vw,44px);background:#142535;border:1px solid #395463;border-radius:20px;display:grid;gap:14px}label{display:grid;gap:4px}input,select{min-width:0;width:100%}.accent{color:#7cead3;font-weight:bold}.app{height:100%;height:100dvh;padding:10px max(12px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}.head,.nav,.foot,.row{display:flex;align-items:center;gap:8px}.head,.foot{justify-content:space-between}.head strong{font-size:20px}.score{color:#7cead3;font-weight:700}.nav{flex-wrap:wrap}.nav button{min-width:44px}.groups,.levels{display:flex;gap:4px}.groups button{font-size:14px}.workspace{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,32%);gap:10px}.panel,.side{border:1px solid #324856;border-radius:14px;background:#152536;min-height:0}.panel{display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}.topic,.hint{padding:10px 14px}.topic p{color:#d7e5e9}.hint{font-size:14px;background:#192d3c}.board{min-height:0;display:grid;place-items:stretch;background-color:#101e2c;background-image:radial-gradient(#304352 1px,transparent 1px);background-size:18px 18px}svg{width:100%;height:100%;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}.side{display:flex;flex-direction:column;gap:9px;padding:13px;justify-content:center}.side h2{font-size:17px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px}.opts button{padding:6px}.side label{font-size:14px}.side .row>*{flex:1}.feedback{min-height:2.8em;font-size:14px;color:#ffda98}.foot button{font-size:14px}.foot small{font-size:13px}dialog{background:#172b3a;color:white;border:1px solid #536f7e;border-radius:14px;max-width:90%;padding:22px}dialog::backdrop{background:#020910bb}dialog .row{margin-top:16px;justify-content:flex-end}[hidden]{display:none!important}@media(orientation:portrait){.workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px 14px}.side h2,.feedback{grid-column:1/-1}.feedback{min-height:1.5em}.nav{justify-content:space-between}}@media(max-height:680px) and (orientation:landscape){.app{padding:5px 9px;gap:4px}.side{gap:4px;padding:8px}.topic,.hint{padding:5px 10px}.side button,select,input{padding:5px 8px}.feedback{min-height:2em}}
+input,select{font-size:16px}.cover{overflow:auto}.side{overflow-y:auto}
+</style>
+<div class="cover" id="cover"><form id="login"><span class="accent">物理實驗室　／　力學</span><h1>彈力的作圖實驗室</h1><p class="muted">在物體上畫出力的箭頭。每組五關，每關 5 分。答錯後每次獲得新提示扣 2 分，本題最低 0 分。作答中每次切換分頁、切換 App 或鎖屏使網頁隱藏，計離開一次；第 5 次自動交卷。</p><label>班級<input required maxlength="16" id="cls" placeholder="例如 S4E"></label><label>姓名<input required maxlength="32" id="who" autocomplete="off"></label><label>學號<input required maxlength="12" id="num" inputmode="numeric"></label><button class="primary">進入實驗室 →</button></form></div>
+<main id="app" class="app" hidden><div class="head"><strong>彈力的作圖實驗室</strong><small id="student"></small><span class="score" id="score"></span></div><nav class="nav"><div class="groups" id="groups"></div><div class="levels" id="levels"></div></nav>
+<div class="workspace"><section class="panel"><div class="topic"><small class="accent" id="stage"></small><h2 id="title"></h2><p id="task"></p></div><div class="board"><svg id="board" viewBox="0 0 600 350" aria-label="受力作圖區"><g id="scene"></g><g id="ink"></g></svg></div><div class="hint">本練習採用質點受力圖：所有箭尾由受力物體的重心 出發。箭長不計分。</div></section>
+<section class="side"><h2 id="target"></h2><div class="opts" id="types"></div><label id="weightBox">物體所受重力（N）<input id="weight" placeholder="輸入數值" inputmode="decimal" autocomplete="off"></label><label id="pairBox">概念判斷<select id="pair"></select></label><div class="row"><button id="undo">撤回一箭</button><button class="primary" id="check">核對答案</button></div><p class="feedback" id="msg" role="status"></p></section></div>
+<footer class="foot"><button id="redo">重做這一題</button><small id="counts"></small><button id="restart">全部重新開始</button></footer></main><dialog id="dlg"><h2 id="dt"></h2><p id="dd"></p><p id="uploadStatus" role="status" hidden></p><button id="retryUpload" hidden>重新提交成績</button><button id="formUpload" hidden>在新分頁提交並查看收據</button><div class="row"><button id="cancel">取消</button><button class="primary" id="agree">確定</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names=['重力','支持力','拉力','彈簧彈力','壓力'],colors=['#ffd167','#73e9da','#ff9eb8','#bba5ff','#ffac70'];
+const A=(k,s,x,y,dx,dy)=>({k,s,x,y,dx,dy}), G=(x,y)=>A(0,'地球',x,y,0,1);
+const line=(x,y,X,Y,c='#9eb7c6',w=5)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+ rect=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#345268" stroke="#a6c0cf" stroke-width="3"/>',
+ label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#e8f3f6" font-size="17" font-weight="650" stroke="#152635" stroke-width="3" paint-order="stroke">'+s+'</text>',
+ spring=(x,y,X,Y)=>{let dx=X-x,dy=Y-y,L=Math.hypot(dx,dy),p=[[x,y]];for(let i=1;i<16;i++){let f=i/16,a=(i%2?1:-1)*8;p.push([x+f*dx-a*dy/L,y+f*dy+a*dx/L])}p.push([X,Y]);return '<polyline fill="none" stroke="#bdacff" stroke-width="4" points="'+p.map(v=>v.join(',')).join(' ')+'"/>'};
+const scenes={
+ desk:rect(180,210,240,20)+rect(198,230,14,66)+rect(388,230,14,66)+rect(250,145,100,65)+label(355,184,'木塊 A')+label(426,230,'桌 B'),
+ rope:line(230,48,370,48)+line(300,48,300,175)+rect(260,175,80,75)+label(315,115,'繩 B')+label(349,221,'吊箱 A'),
+ load:rect(103,232,390,15)+
+ '<g stroke-linejoin="round" stroke-width="2.5"><path d="M165 130l38 -28h220v102l-38 28H165Z" fill="#244353" stroke="#92b4be"/><path d="M165 130l38 -28h220l-38 28Z" fill="#537384" stroke="#9ebbc6"/><path d="M385 130l38 -28v102l-38 28Z" fill="#3c6071" stroke="#a0bbc5"/><path d="M175 140h199v82H175Z" fill="#142b38" stroke="#79939f"/><path d="M175 222l20 -17h179v17Z" fill="#354d58"/><path d="M183 162l19 -14h56l-19 14Z" fill="#ffca88" stroke="#f4c18a"/><path d="M239 162l19 -14v55l-19 15Z" fill="#ac6943" stroke="#e2aa76"/><path d="M183 162h56v56h-56Z" fill="#cb8b56" stroke="#f4c18a"/></g>'+
+ label(272,177,'空腔')+line(193,189,139,167,'#f3c68f',2)+label(64,164,'鐵配重')+label(267,88,'配重箱 A（剖視）')+label(357,277,'平台 B'),
+ stack:rect(140,240,320,18)+rect(210,176,180,64)+rect(255,116,90,60)+label(353,145,'A')+label(400,214,'B')+label(461,256,'桌 C'),
+ hang:line(230,40,370,40)+spring(300,40,300,174)+rect(255,174,90,80)+label(330,110,'彈簧 B')+label(360,220,'砝碼 A'),
+ slope:'<polygon points="140,292 460,108 460,292" fill="#263d4c" stroke="#829bac" stroke-width="2"/><g transform="translate(300 200) rotate(-30)">'+line(-185,0,185,0)+rect(-55,-64,110,64)+'</g>'+label(344,135,'滑塊 A')+label(408,173,'斜面 B'),
+ twin:line(150,42,450,42)+line(160,42,255,170)+line(440,42,345,170)+rect(235,170,130,70)+label(150,104,'左繩 L')+label(402,109,'右繩 R')+label(375,226,'招牌 A'),
+ push:line(195,280,405,280)+spring(300,280,300,177)+rect(240,117,120,60)+label(370,157,'托盤 A')+label(325,233,'彈簧 B'),
+ groove:line(115,120,300,305)+line(300,305,485,120)+'<circle cx="300" cy="205" r="70.71" fill="#345268" stroke="#adc4d1" stroke-width="3"/>'+label(134,184,'左壁 L')+label(420,195,'右壁 R')+label(325,165,'球 A'),
+ mixed:'<g transform="translate(310 205) rotate(-30)">'+line(-210,0,184,0)+rect(-55,-64,110,64)+line(-168,-65,-168,0)+spring(-168,-32,-55,-32)+'</g>'+line(341.63,149.79,393,44)+line(362,43,423,43)+label(164,255,'彈簧 S')+label(391,92,'繩 T')+label(407,181,'斜面 B')+label(279,140,'A')
+};
+const qs=[];function q(scene,title,target,task,forces,mass=0,quiz=null){qs.push({scene,title,target,task,forces,mass,quiz})}
+const pairQuiz=(prompt,options,index)=>({prompt,options,index});
+q('desk','木塊靜放在桌上','木塊 A','畫出木塊所受的全部力。',[G(300,177),A(1,'桌 B',300,210,0,-1)],2);
+q('desk','換到桌子的角度','桌 B','只畫木塊 A 施於桌 B 的力。',[A(4,'木塊 A',300,210,0,1)],0,pairQuiz('此力與哪個力成對？',['地球對木塊的重力','桌對木塊的支持力','地球對桌的重力'],1));
+q('rope','繩下的吊箱','吊箱 A','畫出靜止吊箱受到的全部力。',[G(300,213),A(2,'繩 B',300,175,0,-1)],3.5);
+q('rope','吊箱也拉著繩','繩 B','只畫吊箱施於繩下端的力。',[A(2,'吊箱 A',300,175,0,1)],0,pairQuiz('這一對相互作用力屬於甚麼性質？',['兩者都是彈力','一個是重力，一個是彈力','兩者都是重力'],0));
+q('load','偏心配重箱','配重箱 A','箱體左側固定了一塊鐵配重，右側為空腔。請估計整箱的重心位置。畫出整箱所受的全部力。',[G(247,180),A(1,'平台 B',247,218,0,-1)],4.2);
+q('stack','疊放的上層木塊','木塊 A','A 放在 B 上，B 放在桌 C 上。畫出上層 A 所受的全部力。',[G(300,146),A(1,'木塊 B',300,176,0,-1)],1.6);
+q('stack','被夾在中間的木塊','木塊 B','畫出下層 B 所受的全部力。分清上下兩個接觸面。',[G(300,208),A(4,'木塊 A',300,176,0,1),A(1,'桌 C',300,240,0,-1)],2.4);
+q('hang','拉長的彈簧','砝碼 A','彈簧上端固定，下端掛著砝碼。畫出砝碼所受的全部力。',[G(300,214),A(3,'彈簧 B',300,174,0,-1)],0.45);
+q('hang','改看彈簧下端','彈簧 B','只畫砝碼施於彈簧下端的拉力。',[A(2,'砝碼 A',300,174,0,1)],0,pairQuiz('與這個拉力成對的是哪個力？',['地球對砝碼的重力','天花板對彈簧的拉力','彈簧對砝碼的彈力'],2));
+q('slope','光滑斜面上的滑塊','滑塊 A','滑塊沿光滑斜面下滑。畫出它離手後所受的全部力。',[G(284,172),A(1,'斜面 B',300,200,-0.5,-0.866)],1.25);
+q('slope','斜面受到甚麼力？','斜面 B','只畫滑塊對斜面的壓力。',[A(4,'滑塊 A',300,200,.5,.866)],0,pairQuiz('壓力與斜面的支持力有何關係？',['作用於同一物體','大小相等，作用於不同物體','兩者都是引力'],1));
+q('twin','雙繩懸掛的招牌','招牌 A','兩繩繃緊，分別連著招牌左右兩側。畫出招牌所受的全部力。',[G(300,205),A(2,'左繩 L',255,170,-95,-128),A(2,'右繩 R',345,170,95,-128)],6.8);
+q('twin','追蹤右繩的另一端作用','右繩 R','只畫招牌施於右繩下端的力。',[A(2,'招牌 A',345,170,-95,128)],0,pairQuiz('與右繩拉招牌成對的力作用在哪裡？',['左繩的下端','招牌與右繩相連的位置','右繩的下端'],2));
+q('push','壓縮彈簧上的托盤','托盤 A','豎直彈簧被托盤壓縮。畫出托盤所受的全部力。',[G(300,147),A(3,'彈簧 B',300,177,0,-1)],0.75);
+q('push','托盤如何作用於彈簧？','彈簧 B','只畫托盤施於彈簧上端的力。',[A(4,'托盤 A',300,177,0,1)],0,pairQuiz('這一對力為何都屬於彈力？',['因為都是地球吸引所致','因為都是接觸形變產生的力','因為都作用在托盤上'],1));
+q('groove','兩個斜面托住一顆球','球 A','球靜止在光滑 V 形槽中。畫出球所受的全部力。',[G(300,205),A(1,'左壁 L',250,255,1,-1),A(1,'右壁 R',350,255,-1,-1)],0.84);
+q('groove','分清兩側槽壁','左壁 L','只畫球對左壁的力，並找出它的配對力。',[A(4,'球 A',250,255,-1,1)],0,pairQuiz('它與哪一個力成對？',['右壁對球的支持力','左壁對球的支持力','球對右壁的壓力'],1));
+q('mixed','斜面上的壓縮彈簧','滑塊 A','A 接觸光滑斜面，受壓彈簧 S 抵住滑塊左側，繩 T 繃緊。',[G(294,177),A(1,'斜面 B',310,205,-.5,-.866),A(3,'彈簧 S',246,205,.866,-.5),A(2,'繩 T',341.63,149.79,51.37,-105.79)],1.85);
+q('mixed','同一接點，交換物體','彈簧 S','保持上關的裝置。只畫滑塊 A 施於受壓彈簧 S 的力。',[A(4,'滑塊 A',246,205,-.866,.5)],0,pairQuiz('若改研究 A 的重力，其配對力是？',['斜面對 A 的支持力','A 對斜面的壓力','A 對地球的引力'],2));
+q('mixed','改用拉長的彈簧','滑塊 A','彈簧 S 的兩端分別固定於坡下支架和 A，現已拉長。繩 T 繃緊，A 與光滑斜面保持接觸。',[G(294,177),A(1,'斜面 B',310,205,-.5,-.866),A(3,'彈簧 S',246,205,-.866,.5),A(2,'繩 T',341.63,149.79,51.37,-105.79)],2.65);
+// Coordinates are the projected centres of the selected bodies in each diagram.
+const centres=[[300,177],[300,233],[300,213],[300,112],[247,190],[300,146],[300,208],[300,214],[300,107],[284,172],[353,231],[300,205],[392.5,106],[300,147],[300,228.5],[300,205],[207.5,212.5],[294,177],[197,233],[294,177]];
+qs.forEach((q,j)=>{q.center=centres[j];q.weight=q.mass*10;q.staged=j===17||j===19});
+const empty=()=>({arrows:[],w:'',p:'',done:false,redo:0,hints:0,elasticDone:false});
+const points=d=>Math.max(0,5-2*(d.hints||0));
+const total=()=>state.questions.reduce((sum,d)=>sum+(d.done?points(d):0),0);
+const elasticOnly=()=>Q().staged&&!D().elasticDone;
+let state,key,i=0,kind=0,drag=null,lockedStorage=false,passed=false;
+const Q=()=>qs[i], D=()=>state.questions[i], fresh=()=>Array.from({length:20},empty);
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{lockedStorage=true}counts()}
+function counts(){$('counts').textContent=(lockedStorage?'僅本次有效　':'')+'離開 '+(state.focusLosses||0)+'/5 次　／　本題重做 '+D().redo+' 次　／　全卷重啟鍵 '+state.restarts+' 次'}
+function maxGroup(){let group=0;while(group<3&&state.questions.slice(group*5,group*5+5).every(v=>v.done))group++;return group}
+function opt(v,t){return new Option(t,v)}
+function btn(parent,s,fn,on=false,disabled=false){let b=document.createElement('button');b.textContent=s;b.onclick=fn;b.disabled=disabled;b.classList.toggle('on',on);parent.append(b)}
+function nav(){
+ const g=Math.floor(i/5);$('score').textContent=total()+' / 100 分';$('groups').replaceChildren();$('levels').replaceChildren();
+ for(let j=0;j<4;j++){btn($('groups'),(j>maxGroup()?'🔒 ':'')+(5*j+1)+'–'+(5*j+5),()=>go(j*5),j===g,j>maxGroup())}
+ for(let j=g*5;j<g*5+5;j++)btn($('levels'),(state.questions[j].done?'✓ ':'')+(j+1),()=>go(j),j===i);
+}
+function go(j){i=j;state.current=j;kind=0;drag=null;changed();const q=Q(),d=D();nav();
+ $('stage').textContent=['中等','進階','高難','極難'][i/5|0]+'　／　第 '+(i+1)+' 關';$('title').textContent=q.title;$('task').textContent=q.task+(q.staged?(elasticOnly()?'【第一步】只畫 A 受到的全部彈力。':'【第二步】保留彈力，補畫其餘的力，完成 A 的受力圖。'):'')+(q.mass&&!elasticOnly()?' 質量 '+q.mass+' kg，取 g = 10 N/kg。':'');$('target').textContent='受力物體　'+q.target;
+ $('scene').innerHTML=scenes[q.scene];$('weightBox').hidden=!q.mass||elasticOnly();$('weight').value=d.w;$('pairBox').hidden=!q.quiz||elasticOnly();
+ if(q.quiz){$('pairBox').firstChild.textContent=q.quiz.prompt;$('pair').replaceChildren(opt('','選擇答案'),...q.quiz.options.map((s,j)=>opt(j,s)));$('pair').value=d.p}
+ $('msg').textContent=d.done?'本關已取得 '+points(d)+' 分，可繼續練習。':d.hints?'本題目前最高可得 '+points(d)+' 分。':'';buttons();paint();save()
+}
+const symbols=['G','N','T','Fₛ','F壓'];
+function symbolHTML(k,svg=false){if(k!==3&&k!==4)return symbols[k];const sub=k===3?'s':'壓';return svg?'F<tspan dy="4" font-size="12">'+sub+'</tspan>':'F<sub>'+sub+'</sub>'}
+function buttons(){$('types').replaceChildren();names.forEach((v,j)=>{btn($('types'),v,()=>{kind=j;buttons()},kind===j);$('types').lastChild.innerHTML=v+' '+symbolHTML(j)})}
+function renderArrow(a,j){const dx=a.X-a.x,dy=a.Y-a.y,l=Math.hypot(dx,dy);if(!l)return '';const u=dx/l,v=dy/l,h=Math.min(15,l*.4),c=colors[a.k],x=a.X-h*u,y=a.Y-h*v;const side=a.k===4?-1:1;const tx=Math.max(20,Math.min(580,a.X-10*u-side*18*v)),ty=Math.max(21,Math.min(343,a.Y-10*v+side*18*u));const symbol=a===drag?'':'<text x="'+tx+'" y="'+ty+'" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" stroke="#101e2c" stroke-width="4" paint-order="stroke" fill="'+c+'">'+symbolHTML(a.k,true)+'</text>';return '<g><title>'+names[a.k]+'</title>'+(a.k===4?'':line(a.x,a.y,x,y,'#08121c',8))+line(a.x,a.y,x,y,c,a.k===4?2.6:5)+'<polygon points="'+[[a.X,a.Y],[x-6*v,y+6*u],[x+6*v,y-6*u]].map(p=>p.join(',')).join(' ')+'" fill="'+c+'" stroke="#0b1720" stroke-width="1"/><circle cx="'+a.x+'" cy="'+a.y+'" r="4" fill="'+c+'"/>'+symbol+'</g>'}
+function paint(){$('ink').innerHTML=[...D().arrows,...drag?[drag]:[]].sort((a,b)=>(a.k===4)-(b.k===4)).map(renderArrow).join('');$('undo').disabled=!D().arrows.length}
+function point(e){let p=$('board').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('board').getScreenCTM().inverse())}
+function changed(){passed=false;$('check').textContent='核對答案'}
+$('board').onpointerdown=e=>{if(drag||e.button!==0)return;let p=point(e);if(p.x<0||p.x>600||p.y<0||p.y>350)return;drag={id:e.pointerId,k:kind,x:p.x,y:p.y,X:p.x,Y:p.y};$('board').setPointerCapture(e.pointerId);changed();paint()};
+function move(e){if(!drag||drag.id!==e.pointerId)return;let p=point(e);drag.X=Math.min(595,Math.max(5,p.x));drag.Y=Math.min(345,Math.max(5,p.y));paint()}
+$('board').onpointermove=move;$('board').onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;move(e);if(Math.hypot(drag.X-drag.x,drag.Y-drag.y)>=16){D().arrows.push(drag);$('msg').textContent='第 '+D().arrows.length+' 箭　'+names[drag.k]+' '+symbols[drag.k]}else $('msg').textContent='箭頭太短，請從重心 向外拖長一點。';drag=null;paint();save()};
+$('board').onpointercancel=()=>{drag=null;paint()};
+$('undo').onclick=()=>{D().arrows.pop();changed();paint();save();$('msg').textContent='已撤回最後一個箭頭。'};
+$('weight').oninput=()=>{D().w=$('weight').value;changed();save()};$('pair').onchange=()=>{D().p=$('pair').value;changed();save()};
+function grade(q,d){
+ const missing=[];if(!elasticOnly()&&q.mass&&!d.w.trim())missing.push('重力數值');if(!elasticOnly()&&q.quiz&&d.p==='')missing.push('概念判斷');if(missing.length)return '你還未回答「'+missing.join('」和「')+'」。請補答後再核對。';
+ let rem=q.forces.filter(f=>!elasticOnly()||f.k!==0);
+ for(let [j,a] of d.arrows.entries()){
+ const dx=a.X-a.x,dy=a.Y-a.y;const alignment=f=>(dx*f.dx+dy*f.dy)/(Math.hypot(dx,dy)*Math.hypot(f.dx,f.dy));let f=rem.filter(f=>f.k===a.k).sort((u,v)=>alignment(v)-alignment(u))[0],pre='第 '+(j+1)+' 箭（'+names[a.k]+'）';
+ if(!f)return pre+'：檢查力種，或是否重複畫力。';
+ const ox=a.x-q.center[0],oy=a.y-q.center[1];
+ const outside=i===10?Math.hypot(ox/52,oy/38)>1:Math.hypot(ox,oy)>(q.scene==='load'?32:20);
+ if(outside)return pre+'：請從本題受力物體的重心 畫起。';
+ const cos=alignment(f);
+ if(!(cos>=Math.cos(Math.PI/12)))return pre+'：再看箭頭方向，以及它與接觸面、繩或彈簧的夾角。';rem.splice(rem.indexOf(f),1)}
+ if(rem.length&&elasticOnly())return '仍有彈力未畫出。逐一找出與 A 接觸的物體。';
+ if(rem.length)return '仍有力未畫出。請逐一檢查地球及接觸物體，並留意題目指定範圍。';
+ if(!elasticOnly()&&q.mass&&(!d.w.trim()||Math.abs(Number(d.w)-q.weight)>0.00001||!Number.isFinite(Number(d.w))))return '再算一次重力：把質量（kg）乘以 10 N/kg。';
+ if(!elasticOnly()&&q.quiz&&String(q.quiz.index)!==d.p)return '再看概念判斷：互相作用的兩個物體交換施力與受力角色，兩個力的性質相同。';return ''
+}
+function newAttempt(start) {
+ return {id:crypto.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),start};
+}
+let sending=null;
+const validEndpoint=()=>/^https:\/\/script\.google\.com\/(?:a\/[^/]+\/)?macros\/s\/[^/]+\/exec$/.test(APPS_SCRIPT_URL.trim());
+async function submitFinal(){
+ const entry=state.submission, status=$('uploadStatus'),retry=$('retryUpload');
+ status.hidden=false;retry.hidden=true;$('formUpload').hidden=true;
+ if(entry.sent){status.textContent='成績已提交到老師的試算表。';return}
+ if(!validEndpoint()){
+   status.textContent='收件網址尚未設定，請老師在 HTML 頂部填入 /exec 網址。';return;
+ }
+ status.textContent='正在提交成績…';
+ if(sending===entry.id)return;
+ sending=entry.id;
+ const finish=(ok,message)=>{
+   if(sending===entry.id)sending=null;
+   if(state.submission!==entry)return;
+   entry.sent=ok;save();
+   status.textContent=ok?'成績已提交到老師的試算表。':message;
+   retry.hidden=ok;$('formUpload').hidden=ok;
+ };
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),30000);
+ try {
+   const response=await fetch(APPS_SCRIPT_URL.trim(),{
+     method:'POST',keepalive:true,body:JSON.stringify(entry.payload),
+     headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:controller.signal
+   });
+   const receipt=await response.json();
+   finish(response.ok && receipt.ok===true && receipt.id===entry.id,receipt.message || '回覆未包含這次作答的收據。可在新分頁提交並核對。');
+ } catch {finish(false,'未能讀取收據。按「在新分頁提交並查看收據」可直接查看 Google 回覆。')}
+ finally {clearTimeout(timeout)}
+
+}
+$('retryUpload').onclick=submitFinal;
+$('formUpload').onclick=()=>{
+ const form=document.createElement('form');
+ form.method='post';form.action=APPS_SCRIPT_URL.trim();form.target='_blank';form.rel='noopener';
+ const data=document.createElement('input');
+ data.type='hidden';data.name='result';data.value=JSON.stringify(state.submission.payload);
+ form.append(data);document.body.append(form);form.submit();form.remove();
+ $('uploadStatus').textContent='請查看新分頁的收據。這次提交編號為 '+state.submission.id+'。';
+};
+let pageAway=false;
+function recordDeparture(){
+ if(pageAway || !state || state.submission.payload)return;
+ pageAway=true;
+ state.focusLosses=(state.focusLosses||0)+1;
+ if(state.focusLosses>=5){summary();return}
+ save();
+ $('msg').textContent='已記錄離開 '+state.focusLosses+' 次。第 5 次會自動交卷。';
+}
+function resumePage(){
+ pageAway=false;
+ if(state?.submission?.payload?.reason==='focus_limit' && !$('dlg').open)summary();
+ else if(state?.submission?.payload && !state.submission.sent && state.focusLosses>=5)submitFinal();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')recordDeparture();
+ if(document.visibilityState==='visible')resumePage();
+});
+window.addEventListener('pagehide',recordDeparture);
+window.addEventListener('pageshow',resumePage);
+window.addEventListener('online',resumePending);
+function resumePending(){if(state?.submission?.payload&&!state.submission.sent)submitFinal()}
+function summary(){
+ const entry=state.submission;
+ if(!entry.payload){
+   entry.payload={id:entry.id,start:entry.start,end:new Date().toISOString(),person:state.person.slice(),restarts:state.restarts,
+     focusLosses:state.focusLosses||0,reason:state.focusLosses>=5?'focus_limit':'completed',
+     items:state.questions.map(d=>({done:!!d.done,hints:d.hints||0,redo:d.redo||0}))};
+   save();
+ }
+ const forced=entry.payload.reason==='focus_limit';
+ if(forced){
+   drag=null;
+   $('app').inert=true;
+   $('app').hidden=true;
+   if($('dlg').open)$('dlg').close();
+   if(pageAway || document.visibilityState==='hidden'){
+     // Dispatch before opening a dialog. A queued beacon is not a receipt.
+     try {
+       if(!entry.sent && validEndpoint() && navigator.sendBeacon?.(APPS_SCRIPT_URL.trim(),JSON.stringify(entry.payload)))return;
+     } catch {}
+     if(!entry.sent)submitFinal();
+     return;
+   }
+ }
+ modal((forced?'離開 5 次，已結束作答　':'完成全部 20 關　')+total()+' / 100 分',state.person.join('　')+'｜本卷重做 '+entry.payload.items.reduce((a,d)=>a+d.redo,0)+' 次。',null);
+ if(forced){$('agree').hidden=true;$('dlg').oncancel=e=>e.preventDefault()}
+ submitFinal();
+}
+$('check').onclick=()=>{if(passed){let next=state.questions.findIndex((d,j)=>j>i&&!d.done);if(next<0)next=state.questions.findIndex(d=>!d.done);if(next<0)summary();else go(next);return}
+ const d=D(),err=grade(Q(),d);
+ if(err){
+   let note='';
+   if(!d.done&&!err.startsWith('你還未回答')){
+     const attempt=JSON.stringify([!!d.elasticDone,d.arrows.map(a=>[a.k,a.x,a.y,a.X,a.Y]),d.w,d.p]);
+     if(attempt!==d.lastAttempt){
+       const before=points(d);d.hints=(d.hints||0)+1;d.lastAttempt=attempt;
+       note='本次扣 '+(before-points(d))+' 分。';save();
+     }
+     note+='本題目前最高可得 '+points(d)+' 分。';
+   }
+   $('msg').textContent=err+' '+note;return;
+ }
+ if(elasticOnly()){d.elasticDone=true;go(i);$('msg').textContent='彈力正確。請在同一幅圖補上其餘的力。';return}
+ let old=maxGroup();D().done=true;passed=true;nav();save();let all=state.questions.every(d=>d.done);$('msg').textContent='正確！本關 '+points(d)+' 分。'+(maxGroup()>old?'下一組五關已解鎖。':'')+(i===1?'桌支持木塊，木塊下壓桌面。這兩個彈力分別作用在木塊和桌上。':i===3?'繩與箱互拉，兩力大小相等、方向相反，分別作用在繩和箱上。':i===18?'地球吸引滑塊，滑塊也吸引地球，兩者都是萬有引力。':'');$('check').textContent=all?'查看成績':'下一關 →';if(all)summary()};
+function modal(title,detail,fn){$('formUpload').hidden=true;$('uploadStatus').hidden=true;$('retryUpload').hidden=true;$('dt').textContent=title;$('dd').textContent=detail;$('cancel').hidden=!fn;$('agree').textContent=fn?'確定重啟':'返回';$('agree').onclick=()=>{$('dlg').close();if(fn)fn()};$('dlg').showModal()}
+$('cancel').onclick=()=>$('dlg').close();
+$('redo').onclick=()=>{let d=D();d.arrows=[];d.w='';d.p='';d.elasticDone=false;d.redo++;state.totalRedo++;go(i);$('msg').textContent=d.done?'已清除本題作答，保留已取得的 '+points(d)+' 分。':'已清除本題作答。本題目前最高可得 '+points(d)+' 分。'};
+$('restart').onclick=()=>{state.restarts++;save();modal('全部重新開始？','清除本卷作答、分數及解鎖進度。保留登記資料及累計按鍵次數。',()=>{if(state.submission.payload)state.focusLosses=0;state.questions=fresh();state.submission=newAttempt(new Date().toISOString());go(0)})};
+$('login').onsubmit=e=>{e.preventDefault();let fields=['cls','who','num'],person=fields.map(v=>$(v).value.trim());if(person.includes('')){$(fields[person.indexOf('')]).focus();return}key='forceLab.v1.'+JSON.stringify(person);state=null;try{state=JSON.parse(localStorage.getItem(key))}catch{}if(state&&state.diagramVersion!==2){state.questions.forEach((d,j)=>{for(const a of d.arrows){const [x,y]=qs[j].center;a.X+=x-a.x;a.Y+=y-a.y;a.x=x;a.y=y}});state.diagramVersion=2}if(state&&state.rulesVersion!==3){for(const j of [17,19]){const d=state.questions[j];d.arrows=[];d.w='';d.p='';d.elasticDone=false}state.rulesVersion=3}if(!state)state={submission:newAttempt(new Date().toISOString()),rulesVersion:3,diagramVersion:2,person,questions:fresh(),current:0,restarts:0,totalRedo:0};if(!state.submission)state.submission=newAttempt(null);$('student').textContent=person.join(' · ');$('cover').hidden=true;$('app').hidden=false;document.activeElement.blur();go(state.current);if(state.submission.payload||state.questions.every(d=>d.done))summary()};
+</script></html>
